@@ -16,6 +16,15 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5>Shelter Booking & Check-in</h5>
+                    <p>View active rescue camps and reserve sleeping slots for your household.</p>
+                    <a href="{{ route('shelters.browse') }}" class="btn btn-danger">Open</a>
+                </div>
+            </div>
+        </div>
     @elseif (auth()->user()->role === 'logistics_manager')
         <div class="col-md-4">
             <div class="card h-100 shadow-sm">
@@ -48,5 +57,6 @@
         </div>
     @endif
 </div>
+@endsection
 
 @endsection

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FamilyProfileController;
+use App\Http\Controllers\ShelterController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\DonationController;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +33,19 @@ Route::middleware(['auth', 'role:citizen'])
         Route::delete('/', [FamilyProfileController::class, 'destroy'])->name('destroy');
     });
 
+// ---------- R3: Shelter Booking & Check-in (Affected Citizen) ----------
+Route::middleware(['auth', 'role:citizen'])
+    ->prefix('shelters')
+    ->name('shelters.')
+    ->group(function () {
+        Route::get('/browse', [ShelterController::class, 'browse'])->name('browse');
+        Route::post('/{shelter}/book', [ShelterController::class, 'book'])->name('book');
+        Route::get('/status', [ShelterController::class, 'status'])->name('status');
+        Route::post('/bookings/{booking}/checkin', [ShelterController::class, 'checkIn'])->name('checkin');
+        Route::delete('/bookings/{booking}', [ShelterController::class, 'cancel'])->name('cancel');
+    });
+
+// ---------- (Teammates: add your feature routes in your own section below) ----------
 // ---------- (Teammates: add your feature routes in your own section below) ----------
 // ---------- F11: Warehouse Hub Management ----------
 Route::middleware(['auth', 'role:logistics_manager'])->group(function () {
