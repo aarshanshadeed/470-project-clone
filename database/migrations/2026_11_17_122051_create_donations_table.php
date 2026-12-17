@@ -6,26 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('donations', function (Blueprint $table) {
-            $table->id();
-            $table->string('donor_name');
-            $table->string('donation_type');
-            $table->string('resource_name');
-            $table->unsignedInteger('quantity');
-            $table->date('donation_date');
-            $table->string('status')->default('Received');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('donations')) {
+            Schema::create('donations', function (Blueprint $table) {
+                $table->id();
+                $table->string('receipt_number')->nullable();
+                $table->string('donor_name');
+                $table->string('donor_email')->nullable();
+                $table->string('donor_phone', 30)->nullable();
+                $table->string('drop_off_location');
+                $table->date('donation_date');
+                $table->text('notes')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('donations');
