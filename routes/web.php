@@ -2,10 +2,11 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\FamilyProfileController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\ShelterController;
 use App\Http\Controllers\WarehouseController;
-use App\Http\Controllers\DonationController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -45,11 +46,18 @@ Route::middleware(['auth', 'role:citizen'])
         Route::delete('/bookings/{booking}', [ShelterController::class, 'cancel'])->name('cancel');
     });
 
-// ---------- (Teammates: add your feature routes in your own section below) ----------
-// ---------- (Teammates: add your feature routes in your own section below) ----------
+// ---------- R5: Victim Feedback & Delivery Confirmation (Affected Citizen) ----------
+Route::middleware(['auth', 'role:citizen'])
+    ->prefix('feedback')
+    ->name('feedback.')
+    ->group(function () {
+        Route::get('/', [FeedbackController::class, 'index'])->name('index');
+        Route::post('/', [FeedbackController::class, 'store'])->name('store');
+        Route::delete('/{feedback}', [FeedbackController::class, 'destroy'])->name('destroy');
+    });
+
 // ---------- F11: Warehouse Hub Management ----------
 Route::middleware(['auth', 'role:logistics_manager'])->group(function () {
-
     // Warehouse
     Route::get('/warehouse', [WarehouseController::class, 'index'])->name('warehouse.index');
     Route::get('/warehouse/create', [WarehouseController::class, 'create'])->name('warehouse.create');

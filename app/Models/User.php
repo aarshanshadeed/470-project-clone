@@ -24,7 +24,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed', // auto-hashes on save
+            'password' => 'hashed',
         ];
     }
 
@@ -36,5 +36,15 @@ class User extends Authenticatable
     public function shelterBookings(): HasMany
     {
         return $this->hasMany(ShelterBooking::class);
+    }
+
+    public function deliveryLogs(): HasMany
+    {
+        return $this->hasMany(DeliveryLog::class);
+    }
+
+    public function feedbacks(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
     }
 }
