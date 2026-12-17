@@ -15,6 +15,15 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5>Shelter Booking & Check-in</h5>
+                    <p>View active rescue camps and reserve sleeping slots for your household.</p>
+                    <a href="{{ route('shelters.browse') }}" class="btn btn-danger">Open</a>
+                </div>
+            </div>
+        </div>
     @else
         <div class="col-12"><div class="alert alert-info">Your role's features will appear here as they are built.</div></div>
     @endif
